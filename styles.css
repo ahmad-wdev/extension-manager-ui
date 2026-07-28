@@ -1,0 +1,346 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/fonts/static/NotoSans-Regular.ttf");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/fonts/static/NotoSans-Medium.ttf");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  src: url("assets/fonts/static/NotoSans-Bold.ttf");
+  font-weight: 700;
+}
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: "Noto Sans", sans-serif;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ebf2fc 0%, #eef8f9 100%);
+  /* background-repeat: no-repeat; */
+  color: hsl(227, 75%, 14%);
+}
+.navbar {
+  width: 80%;
+  height: 50px;
+  margin: 30px auto;
+  background-color: hsl(200, 60%, 99%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 12px;
+  padding: 10px;
+}
+.toggle-theme {
+  border: none;
+  background-color: hsl(0, 0%, 93%);
+  padding: 5px;
+  border-radius: 8px;
+  position: relative;
+  width: 34px;
+  height: 34px;
+}
+.moon,
+.sun {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  right: 5px;
+  bottom: 5px;
+  width: 24px;
+  height: 24px;
+}
+.sun {
+  display: none;
+}
+.logo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.logo-icon {
+  width: 35px;
+  height: auto;
+}
+.logo-text {
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.main-container {
+  width: 80%;
+  margin: 30px auto;
+}
+.heading-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 5px;
+  justify-content: space-between;
+
+  align-items: center;
+  margin-bottom: 30px;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.heading-container h1 {
+  /* font-size: 1.5rem; */
+  font-weight: 700;
+}
+.all {
+  width: 50px;
+  background-color: hsl(3, 77%, 44%);
+  padding: 10px 15px;
+  outline: none;
+  border-radius: 25px;
+  border: none;
+  font-weight: 500;
+  color: hsl(200, 60%, 99%);
+  cursor: pointer;
+}
+.act,
+.inact,
+.rem {
+  background-color: hsl(200, 60%, 99%);
+  color: hsl(227, 75%, 14%);
+  border: 1px solid hsl(217, 61%, 90%);
+  font-weight: 700;
+  width: 80px;
+  padding: 10px 15px;
+  outline: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+.rem {
+  padding: 10px 10px;
+  border: 1px solid hsl(0, 0%, 78%);
+}
+.ext-container img {
+  width: 45px;
+  align-self: flex-start;
+}
+.ext-container {
+  max-width: 330px;
+  padding: 15px;
+  border: 1px solid hsl(217, 61%, 90%);
+  border-radius: 12px;
+  background-color: hsl(200, 60%, 99%);
+  margin: 0 auto;
+}
+.ext-wraper {
+  display: flex;
+  gap: 10px;
+  min-height: 120px;
+}
+.ext-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  line-height: 1.2rem;
+}
+.ext-heading {
+  font-size: 20px;
+  word-break: break-word;
+}
+.ext-text p {
+  color: hsl(225, 23%, 24%);
+  font-size: 16px;
+}
+.sub-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider-round {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: hsl(0, 0%, 78%);
+  border-radius: 34px;
+  transition: 0.3s;
+}
+
+.slider-round::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: hsl(200, 60%, 99%);
+  border-radius: 50%;
+  transition: 0.3s;
+}
+.switch input:checked + .slider-round {
+  background-color: hsl(3, 77%, 44%);
+}
+
+.switch input:checked + .slider-round::before {
+  transform: translateX(18px);
+}
+.all-extentions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.toggle-theme:hover {
+  background-color: hsl(0, 0%, 78%);
+}
+.all:hover,
+.switch input:checked + .slider-round:hover {
+  background-color: hsl(3, 71%, 56%);
+}
+.rem:hover {
+  background-color: hsl(3, 77%, 44%);
+  color: hsl(200, 60%, 99%);
+  font-weight: 400;
+}
+.act:hover,
+.inact:hover {
+  font-weight: 500;
+}
+.toggle-theme:focus-visible,
+.act:focus-visible,
+.rem:focus-visible,
+.inact:focus-visible,
+.all:focus-visible,
+.switch input:focus-visible + .slider-round {
+  outline: 2px solid hsl(3, 71%, 56%);
+  outline-offset: 1px;
+}
+.rem:focus-visible {
+  background-color: hsl(0, 0%, 93%);
+}
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  padding: 10px;
+}
+.attribution a {
+  color: hsl(228, 45%, 44%);
+  text-decoration: none;
+}
+/* Dark mode */
+
+body.dark-mode {
+  background: linear-gradient(180deg, #040918 0%, #091540 100%);
+  color: hsl(200, 60%, 99%);
+}
+body.dark-mode .navbar {
+  background-color: hsl(226, 25%, 17%);
+}
+body.dark-mode .all {
+  background-color: hsl(3, 86%, 64%);
+}
+body.dark-mode .act,
+body.dark-mode .inact,
+body.dark-mode .rem {
+  background-color: hsl(225, 23%, 24%);
+  color: hsl(200, 60%, 99%);
+  border: 1px solid hsl(226, 11%, 37%);
+}
+body.dark-mode .rem {
+  background-color: hsl(226, 25%, 17%);
+}
+body.dark-mode .ext-container {
+  border: 1px solid hsl(226, 11%, 37%);
+  background-color: hsl(226, 25%, 17%);
+}
+body.dark-mode .moon {
+  display: none;
+}
+body.dark-mode .sun {
+  display: block;
+}
+body.dark-mode .toggle-theme {
+  background-color: hsl(225, 23%, 24%);
+}
+body.dark-mode .slider-round {
+  background-color: hsl(226, 11%, 37%);
+}
+body.dark-mode .switch input:checked + .slider-round {
+  background-color: hsl(3, 86%, 64%);
+}
+body.dark-mode .ext-text p {
+  color: hsl(0, 0%, 78%);
+}
+body.dark-mode .all:hover {
+  background-color: hsl(3, 71%, 56%);
+}
+body.dark-mode .switch input:checked + .slider-round:hover,
+body.dark-mode .rem:hover {
+  background-color: hsl(3, 71%, 56%);
+}
+body.dark-mode .toggle-theme:hover,
+body.dark-mode .act:hover,
+body.dark-mode .inact:hover {
+  background-color: hsl(226, 11%, 37%);
+  font-weight: 700;
+}
+body.dark-mode .toggle-theme:focus-visible,
+body.dark-mode .act:focus-visible,
+body.dark-mode .rem:focus-visible,
+body.dark-mode .inact:focus-visible {
+  outline: 2px solid hsl(3, 71%, 56%);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px hsl(226, 25%, 17%);
+  background-color: hsl(226, 11%, 37%);
+}
+body.dark-mode .all:focus-visible,
+body.dark-mode .switch input:checked:focus-visible + .slider-round {
+  outline: 2px solid hsl(3, 71%, 56%);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px hsl(226, 25%, 17%);
+}
+body.dark-mode .attribution a {
+  color: hsl(0, 0%, 78%);
+}
+
+@media (min-width: 768px) {
+  .heading-container {
+    flex-direction: row;
+  }
+
+  .all-extentions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ext-container {
+    width: 330px;
+    margin: 0;
+  }
+}
+@media (min-width: 1050px) {
+  .all-extentions {
+    justify-content: flex-start; /* desktop: 3 fit consistently, only last row is a genuine remainder */
+  }
+}
