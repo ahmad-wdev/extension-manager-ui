@@ -41,3 +41,11 @@ function showAll() {
 activeBtn.addEventListener("click", handleActive);
 inActiveBtn.addEventListener("click", handleInActive);
 allBtn.addEventListener("click", showAll);
+
+allCards.forEach((card) => {
+  const removeBtn = card.querySelector(".rem");
+
+  removeBtn.addEventListener("click", () => {
+    card.remove();
+  });
+});

@@ -131,6 +131,7 @@ body {
   align-self: flex-start;
 }
 .ext-container {
+  width: 100%;
   max-width: 330px;
   padding: 15px;
   border: 1px solid hsl(217, 61%, 90%);
@@ -206,9 +207,16 @@ body {
 .all-extentions {
   width: 100%;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 330px));
+  justify-content: center;
   gap: 10px;
 }
+/* .all-extentions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+} */
 .toggle-theme:hover {
   background-color: hsl(0, 0%, 78%);
 }
@@ -322,12 +330,15 @@ body.dark-mode .attribution a {
   color: hsl(0, 0%, 78%);
 }
 
+/* =========================================== 
+               Media Query                   
+   =========================================== */
 @media (min-width: 768px) {
   .heading-container {
     flex-direction: row;
   }
 
-  .all-extentions {
+  /* .all-extentions {
     width: 100%;
     display: flex;
     justify-content: center;
@@ -341,6 +352,7 @@ body.dark-mode .attribution a {
 }
 @media (min-width: 1050px) {
   .all-extentions {
-    justify-content: flex-start; /* desktop: 3 fit consistently, only last row is a genuine remainder */
+    justify-content: flex-start; 
   }
+ }  */
 }
